@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>fleet.hamsci.org prototype · Board by stage</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="dc-lite.js"></script>
+</head>
+<body>
+<div role="note" style="font: 14px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif; background: #fff4d6; color: #4a3400; padding: 8px 32px; text-align: center">Prototype for discussion: every tag, site, date and count is invented. This is not a live system.</div>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#fafaf8}
+a{color:#512D6D}a:hover{color:#2f1842}
+button:focus-visible,a:focus-visible{outline:3px solid #8a63a8;outline-offset:2px}
+</style>
+</helmet>
+<div style="font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: #1d2327; background: #fafaf8; min-height: 440px">
+  <header style="background: #000; color: #fff; padding: 0 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; min-height: 56px">
+    <div style="font-weight: 700; font-size: 18px">HamSCI <span style="font-weight: 400; color: #c9b8d8">fleet</span></div>
+    <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px; font-size: 14px">
+      <a href="index.html" style="color: #e8e8e8; text-decoration: none; padding: 8px 12px">Overview</a>
+      <a href="dashboard.html" style="color: #e8e8e8; text-decoration: none; padding: 8px 12px">Dashboard</a>
+      <a href="board.html" style="color: #fff; text-decoration: none; padding: 8px 12px; border-radius: 6px; background: #512D6D">Board</a>
+      <a href="unit.html" style="color: #e8e8e8; text-decoration: none; padding: 8px 12px">Units</a>
+      <a href="shipment.html" style="color: #e8e8e8; text-decoration: none; padding: 8px 12px">Shipments</a>
+    </nav>
+  </header>
+
+  <main style="padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 18px; max-width: 1600px; margin: 0 auto">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+      <h1 style="margin: 0; font-size: 28px">Board</h1>
+      <span style="font-size: 12px; padding: 3px 10px; border-radius: 999px; background: #f3edf7; color: #512D6D; font-weight: 600">Proposed</span>
+      <span style="font-size: 12px; padding: 3px 10px; border-radius: 999px; background: #fff4d6; color: #6b4a00; font-weight: 600">Example data</span>
+      <div role="group" aria-label="Highlight the columns for a role" style="margin-left: auto; display: flex; flex-wrap: wrap; gap: 6px">
+        <sc-for list="{{ roles }}" as="r" hint-placeholder-count="5">
+          <button type="button" onClick="{{ r.pick }}" aria-pressed="{{ r.pressed }}" style="{{ r.style }}">{{ r.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="overflow-x: auto">
+      <div style="display: grid; grid-template-columns: repeat(10, minmax(118px, 1fr)); gap: 8px; min-width: 1260px">
+        <div style="grid-column: span 4; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #5b6770; padding: 0 2px 4px; border-bottom: 1px solid #c2c9cf">LAB</div>
+        <div style="grid-column: span 2; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #5b6770; padding: 0 2px 4px; border-bottom: 1px solid #c2c9cf">ON THE WAY</div>
+        <div style="grid-column: span 4; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #5b6770; padding: 0 2px 4px; border-bottom: 1px solid #c2c9cf">IN THE FIELD</div>
+        <sc-for list="{{ columns }}" as="c" hint-placeholder-count="10">
+          <section aria-label="{{ c.name }}" style="{{ c.style }}">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 6px; padding: 2px 2px 8px">
+              <strong style="font-size: 14px">{{ c.name }}</strong>
+              <span style="font-size: 13px; font-weight: 600; color: #5b6770; font-variant-numeric: tabular-nums">{{ c.count }}</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <sc-for list="{{ c.cards }}" as="k" hint-placeholder-count="2">
+                <a href="unit.html" title="{{ k.tip }}" style="{{ k.style }}">
+                  <span style="display: flex; justify-content: space-between; align-items: center; gap: 4px">
+                    <span style="font: 600 13px ui-monospace, Menlo, monospace">{{ k.tag }}</span>
+                    <span style="font-size: 12px; font-weight: 600; color: {{ k.ageColor }}">{{ k.age }}</span>
+                  </span>
+                  <span style="font-size: 13px; color: #3d474f">{{ k.what }}</span>
+                </a>
+              </sc-for>
+              <sc-if value="{{ c.hasMore }}" hint-placeholder-val="{{ false }}">
+                <a href="dashboard.html" style="font-size: 13px; padding: 4px 2px">{{ c.more }}</a>
+              </sc-if>
+            </div>
+          </section>
+        </sc-for>
+      </div>
+    </div>
+
+    <p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 13px; color: #5b6770">
+      <span style="width: 14px; height: 14px; border: 2px solid #dc3c3d; border-radius: 3px; flex: none"></span>Red outline: stuck too long, also on the action list. Drag a card to change its stage.
+    </p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":440}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { role: 'all' }; }
+  renderVals() {
+    const role = this.state.role;
+    const roleList = [['all', 'All'], ['tech', 'Builder'], ['admin', 'Admin staff'], ['pm', 'Project manager'], ['ops', 'Ops scientist']];
+    const card = (tag, what, prog, days, stale) => ({ tag, what, age: days + 'd', tip: tag + ' · ' + prog + ' · ' + days + ' days in this stage', ageColor: stale ? '#a12b2c' : '#5b6770', style: 'display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; background: #fff; border: ' + (stale ? '2px solid #dc3c3d' : '1px solid #d9dee2') + '; border-radius: 8px; text-decoration: none; color: #1d2327' });
+    const cols = [
+      ['Received', 'admin', 8, [card('U-5JR1', '8 × RX888', 'DASI 2', 2)]],
+      ['In build', 'tech', 3, [card('K-5TN1', 'Station kit', 'SciAct', 5), card('K-2WC7', 'Station kit', 'SciAct', 9)]],
+      ['In test', 'tech', 2, [card('K-9HB3', 'Station kit', 'SciAct', 1), card('U-9LX5', 'RX888 spare', 'DASI 2', 3)]],
+      ['Ready', 'pm', 4, [card('K-4FD6', 'Station kit', 'DASI 2', 12), card('K-7YP2', 'VLF kit', 'DASI 2', 20)]],
+      ['Allocated', 'pm', 2, [card('K-3MV8', '→ School G', 'SciAct', 64, true), card('K-6RS9', '→ Site B', 'DASI 2', 6)]],
+      ['In transit', 'admin', 2, [card('U-6QZ8', 'Magnetometer', 'DASI 2', 9, true), card('K-1AE5', 'Station kit', 'DASI 2', 2)]],
+      ['Delivered', 'pm', 1, [card('K-8VJ4', 'Site D', 'DASI 2', 4)]],
+      ['Installing', 'pm', 1, [card('K-2NU6', 'Site E', 'SciAct', 3)]],
+      ['Operating', 'ops', 14, [card('K-8TB2', 'Site A', 'DASI 2', 210), card('K-4ZM1', 'Site F', 'DASI 2', 96)]],
+      ['Degraded', 'ops', 1, [card('U-7CF3', 'GNSSDO fault', 'DASI 2', 6)]]
+    ];
+    return {
+      roles: roleList.map(([id, label]) => ({ label, pressed: role === id ? 'true' : 'false', pick: () => this.setState({ role: id }), style: 'display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; ' + (role === id ? 'background: #512D6D; color: #fff; border: 1px solid #512D6D' : 'background: #fff; color: #1d2327; border: 1px solid #c2c9cf') })),
+      columns: cols.map(([name, owns, count, cards]) => {
+        const on = role !== 'all' && role === owns;
+        return { name, count, cards, hasMore: count > cards.length, more: '+' + (count - cards.length) + ' more', style: 'display: flex; flex-direction: column; border-radius: 10px; padding: 8px; background: ' + (on ? '#efe8f4' : '#f1f2f4') + '; box-shadow: ' + (on ? 'inset 0 0 0 2px #512D6D' : 'none') };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>fleet.hamsci.org prototype · fleet.hamsci.org overview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="dc-lite.js"></script>
+</head>
+<body>
+<div role="note" style="font: 14px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif; background: #fff4d6; color: #4a3400; padding: 8px 32px; text-align: center">Prototype for discussion: every tag, site, date and count is invented. This is not a live system.</div>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#fafaf8}
+a{color:#512D6D}a:hover{color:#2f1842}
+</style>
+</helmet>
+<div style="font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: #1d2327; background: #fafaf8; min-height: 1060px">
+  <header style="background: #000; color: #fff; padding: 0 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; min-height: 56px">
+    <div style="font-weight: 700; font-size: 18px">HamSCI <span style="font-weight: 400; color: #c9b8d8">fleet</span></div>
+    <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px; font-size: 14px">
+      <a href="index.html" style="color: #fff; text-decoration: none; padding: 8px 12px; border-radius: 6px; background: #512D6D">Overview</a>
+      <a href="dashboard.html" style="color: #e8e8e8; text-decoration: none; padding: 8px 12px">Dashboard</a>
+      <a href="board.html" style="color: #e8e8e8; text-decoration: none; padding: 8px 12px">Board</a>
+      <a href="unit.html" style="color: #e8e8e8; text-decoration: none; padding: 8px 12px">Units</a>
+      <a href="shipment.html" style="color: #e8e8e8; text-decoration: none; padding: 8px 12px">Shipments</a>
+    </nav>
+  </header>
+
+  <main style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 48px; display: flex; flex-direction: column; gap: 36px">
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #512D6D">The minimum: increment I0</p>
+      <h1 style="margin: 0; font-size: 38px; line-height: 1.15">One record of every instrument we build and field</h1>
+      <p style="margin: 0; font-size: 18px; color: #3d474f">What is it, where is it, what state, who holds it, who owns it, what paid for it.</p>
+    </section>
+
+    <section aria-label="Three parts" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+      <a href="dashboard.html" style="background: #fff; border: 1px solid #d9dee2; border-radius: 10px; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #1d2327">
+        <span style="display: flex; align-items: center; gap: 10px">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#512D6D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"></path><path d="M3 7v10l9 4 9-4V7"></path><path d="M12 11v10"></path></svg>
+          <strong style="font-size: 20px">Inventory</strong>
+        </span>
+        <span style="font-size: 15px; color: #3d474f">What we have, and where</span>
+        <span style="font-size: 14px; color: #5b6770">Units and kits · stages · owner and funding</span>
+      </a>
+      <a href="shipment.html" style="background: #fff; border: 1px solid #d9dee2; border-radius: 10px; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #1d2327">
+        <span style="display: flex; align-items: center; gap: 10px">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#512D6D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13v10H1z"></path><path d="M14 9h4l4 4v3h-8"></path><circle cx="5.5" cy="18" r="2"></circle><circle cx="17.5" cy="18" r="2"></circle></svg>
+          <strong style="font-size: 20px">Shipments</strong>
+        </span>
+        <span style="font-size: 15px; color: #3d474f">Where it is going, tracked like a parcel</span>
+        <span style="font-size: 14px; color: #5b6770">Out to hosts · back for repair · back at the end</span>
+      </a>
+      <a href="board.html" style="background: #fff; border: 1px solid #d9dee2; border-radius: 10px; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #1d2327">
+        <span style="display: flex; align-items: center; gap: 10px">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#512D6D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"></path></svg>
+          <strong style="font-size: 20px">Support</strong>
+        </span>
+        <span style="font-size: 15px; color: #3d474f">Keeping it running once it is out</span>
+        <span style="font-size: 14px; color: #5b6770">One work queue · an owner for every task</span>
+      </a>
+    </section>
+
+    <section aria-labelledby="ids" style="display: flex; flex-direction: column; gap: 14px">
+      <h2 id="ids" style="margin: 0; font-size: 20px">Two identifiers, like an online order</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+        <div style="background: #fff; border: 1px solid #d9dee2; border-radius: 10px; padding: 18px 22px; display: flex; gap: 16px; align-items: center">
+          <svg width="48" height="48" viewBox="0 0 28 28" role="img" aria-label="QR code example" style="flex: none"><rect width="28" height="28" fill="#fff"></rect><path d="M2 2h8v8H2zM18 2h8v8h-8zM2 18h8v8H2z" fill="none" stroke="#1d2327" stroke-width="2"></path><path d="M5 5h2v2H5zM21 5h2v2h-2zM5 21h2v2H5zM13 3h2v3h-2zM12 8h3v2h-3zM13 13h3v3h-3zM18 13h2v2h-2zM22 15h3v2h-3zM13 19h2v2h-2zM17 18h3v3h-3zM22 21h3v4h-3zM13 23h3v2h-3zM3 13h3v2H3zM8 12h2v3H8z" fill="#1d2327"></path></svg>
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <span style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><strong style="font-size: 16px">QR label</strong><span style="padding: 2px 8px; border-radius: 999px; background: #e9f1ea; color: #1f5a2a; font-weight: 600; font-size: 12px">Specified</span></span>
+            <span style="font-size: 14px; color: #3d474f">The product barcode: stays on the unit for life</span>
+          </div>
+        </div>
+        <div style="background: #fff; border: 1px solid #d9dee2; border-radius: 10px; padding: 18px 22px; display: flex; gap: 16px; align-items: center">
+          <span style="flex: none; width: 48px; height: 48px; border-radius: 8px; background: #f3edf7; color: #512D6D; display: flex; align-items: center; justify-content: center; font: 700 12px ui-monospace, Menlo, monospace">SH-…</span>
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <span style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><strong style="font-size: 16px">Reference</strong><span style="padding: 2px 8px; border-radius: 999px; background: #f3edf7; color: #512D6D; font-weight: 600; font-size: 12px">Proposed</span></span>
+            <span style="font-size: 14px; color: #3d474f">The order number: quoted in emails and on the box</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="life" style="display: flex; flex-direction: column; gap: 14px">
+      <h2 id="life" style="margin: 0; font-size: 20px">Every unit's lifecycle</h2>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px">
+        <span style="padding: 6px 12px; border-radius: 6px; background: #fff; border: 1px solid #d9dee2">Received</span><span aria-hidden="true" style="color: #5b6770">→</span>
+        <span style="padding: 6px 12px; border-radius: 6px; background: #fff; border: 1px solid #d9dee2">In build</span><span aria-hidden="true" style="color: #5b6770">→</span>
+        <span style="padding: 6px 12px; border-radius: 6px; background: #fff; border: 1px solid #d9dee2">In test</span><span aria-hidden="true" style="color: #5b6770">→</span>
+        <span style="padding: 6px 12px; border-radius: 6px; background: #fff; border: 1px solid #d9dee2">Ready</span><span aria-hidden="true" style="color: #5b6770">→</span>
+        <span style="padding: 6px 12px; border-radius: 6px; background: #fff; border: 1px solid #d9dee2">Allocated</span><span aria-hidden="true" style="color: #5b6770">→</span>
+        <span style="padding: 6px 12px; border-radius: 6px; background: #fff; border: 1px solid #d9dee2">In transit</span><span aria-hidden="true" style="color: #5b6770">→</span>
+        <span style="padding: 6px 12px; border-radius: 6px; background: #fff; border: 1px solid #d9dee2">Delivered</span><span aria-hidden="true" style="color: #5b6770">→</span>
+        <span style="padding: 6px 12px; border-radius: 6px; background: #fff; border: 1px solid #d9dee2">Installing</span><span aria-hidden="true" style="color: #5b6770">→</span>
+        <span style="padding: 6px 12px; border-radius: 6px; background: #512D6D; color: #fff; font-weight: 600">Operating</span>
+        <span style="padding: 6px 12px; border-radius: 6px; border: 1px dashed #b9c1c8; color: #3d474f">↺ repair, return, redeploy</span>
+      </div>
+    </section>
+
+    <section aria-labelledby="who" style="display: flex; flex-direction: column; gap: 14px">
+      <h2 id="who" style="margin: 0; font-size: 20px">Who uses it</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px">
+        <span style="padding: 10px 14px; background: #fff; border: 1px solid #d9dee2; border-radius: 8px"><strong>Administrator</strong> · PI</span>
+        <span style="padding: 10px 14px; background: #fff; border: 1px solid #d9dee2; border-radius: 8px"><strong>Manager</strong> · engineers, data steward, ops, PM</span>
+        <span style="padding: 10px 14px; background: #fff; border: 1px solid #d9dee2; border-radius: 8px"><strong>Technician</strong> · builders, admin staff, developer</span>
+        <span style="padding: 10px 14px; border: 1px dashed #b9c1c8; border-radius: 8px; color: #5b6770"><strong>Host</strong> · later (I1)</span>
+      </div>
+    </section>
+
+    <p style="margin: 0; font-size: 14px; color: #5b6770; padding-top: 16px; border-top: 1px solid #d9dee2"><strong style="color: #3d474f">Later:</strong> host view and problem reports (I1) · loans and sponsor exports (I2) · links to PSWS and other systems. All data on these screens is invented.</p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1060}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

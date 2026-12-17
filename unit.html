@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>fleet.hamsci.org prototype · Unit page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="dc-lite.js"></script>
+</head>
+<body>
+<div role="note" style="font: 14px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif; background: #fff4d6; color: #4a3400; padding: 8px 32px; text-align: center">Prototype for discussion: every tag, site, date and count is invented. This is not a live system.</div>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#fafaf8}
+a{color:#512D6D}a:hover{color:#2f1842}
+</style>
+</helmet>
+<div style="font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: #1d2327; background: #fafaf8; min-height: 1000px">
+  <header style="background: #000; color: #fff; padding: 0 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; min-height: 56px">
+    <div style="font-weight: 700; font-size: 18px">HamSCI <span style="font-weight: 400; color: #c9b8d8">fleet</span></div>
+    <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px; font-size: 14px">
+      <a href="index.html" style="color: #e8e8e8; text-decoration: none; padding: 8px 12px">Overview</a>
+      <a href="dashboard.html" style="color: #e8e8e8; text-decoration: none; padding: 8px 12px">Dashboard</a>
+      <a href="board.html" style="color: #e8e8e8; text-decoration: none; padding: 8px 12px">Board</a>
+      <a href="unit.html" style="color: #fff; text-decoration: none; padding: 8px 12px; border-radius: 6px; background: #512D6D">Units</a>
+      <a href="shipment.html" style="color: #e8e8e8; text-decoration: none; padding: 8px 12px">Shipments</a>
+    </nav>
+  </header>
+
+  <main style="max-width: 1240px; margin: 0 auto; padding: 32px 32px 64px; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 13px; color: #5b6770">
+      <span style="padding: 3px 10px; border-radius: 999px; background: #fff4d6; color: #6b4a00; font-weight: 600">Example data</span>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px">
+      <div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+          <h1 style="margin: 0; font: 700 32px ui-monospace, Menlo, monospace">U-4HN7</h1>
+          <span style="padding: 4px 12px; border-radius: 999px; background: #512D6D; color: #fff; font-size: 14px; font-weight: 600">Operating</span>
+        </div>
+        <p style="margin: 0; font-size: 17px; color: #3d474f">RX888 · kit <a href="board.html" style="font-family: ui-monospace, Menlo, monospace">K-8TB2</a> · Site A</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 6px; border: 0; background: #512D6D; color: #fff; font-weight: 600; font-size: 14px">Change stage</button>
+        <button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 6px; border: 1px solid #512D6D; background: #fff; color: #512D6D; font-weight: 600; font-size: 14px">Add log entry</button>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+      <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+        <section aria-labelledby="facts" style="background: #fff; border: 1px solid #d9dee2; border-radius: 10px; padding: 22px 24px">
+          <h2 id="facts" style="margin: 0 0 14px; font-size: 18px">At a glance</h2>
+          <dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 32px">
+            <div><dt style="font-size: 12px; color: #5b6770; font-weight: 600">What is it</dt><dd style="margin: 2px 0 0; font-size: 15px">RX888 rev B</dd></div>
+            <div><dt style="font-size: 12px; color: #5b6770; font-weight: 600">Where is it</dt><dd style="margin: 2px 0 0; font-size: 15px">Site A</dd></div>
+            <div><dt style="font-size: 12px; color: #5b6770; font-weight: 600">What state</dt><dd style="margin: 2px 0 0; font-size: 15px">Operating</dd></div>
+            <div><dt style="font-size: 12px; color: #5b6770; font-weight: 600">Who holds it</dt><dd style="margin: 2px 0 0; font-size: 15px">Host of Site A</dd></div>
+            <div><dt style="font-size: 12px; color: #5b6770; font-weight: 600">Who owns it</dt><dd style="margin: 2px 0 0; font-size: 15px">University of Scranton</dd></div>
+            <div><dt style="font-size: 12px; color: #5b6770; font-weight: 600">What paid for it</dt><dd style="margin: 2px 0 0; font-size: 15px">DASI 2</dd></div>
+          </dl>
+          <p style="margin: 16px 0 0; font-size: 13px; color: #5b6770">Old label: <strong style="color: #3d474f">HFRx 004</strong></p>
+        </section>
+
+        <section aria-labelledby="hist" style="background: #fff; border: 1px solid #d9dee2; border-radius: 10px; padding: 22px 24px">
+          <h2 id="hist" style="margin: 0 0 10px; font-size: 18px">History</h2>
+          <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+            <li style="display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 10px 0; border-bottom: 1px solid #e6e9ec; font-size: 14px"><span style="color: #5b6770">11 Dec 2026</span><span>Kit GNSSDO fault logged</span></li>
+            <li style="display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 10px 0; border-bottom: 1px solid #e6e9ec; font-size: 14px"><span style="color: #5b6770">14 May 2026</span><span><strong>Operating</strong></span></li>
+            <li style="display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 10px 0; border-bottom: 1px solid #e6e9ec; font-size: 14px"><span style="color: #5b6770">9 May 2026</span><span><strong>Installing</strong> by the host</span></li>
+            <li style="display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 10px 0; border-bottom: 1px solid #e6e9ec; font-size: 14px"><span style="color: #5b6770">6 May 2026</span><span><strong>Delivered</strong> · <a href="shipment.html" style="font-family: ui-monospace, Menlo, monospace">SH-3KD9</a></span></li>
+            <li style="display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 10px 0; border-bottom: 1px solid #e6e9ec; font-size: 14px"><span style="color: #5b6770">2 May 2026</span><span><strong>In transit</strong></span></li>
+            <li style="display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 10px 0; border-bottom: 1px solid #e6e9ec; font-size: 14px"><span style="color: #5b6770">21 Apr 2026</span><span><strong>Allocated</strong> to Site A</span></li>
+            <li style="display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 10px 0; font-size: 14px"><span style="color: #5b6770">2 Apr 2026</span><span><strong>Received</strong> · label printed</span></li>
+          </ol>
+        </section>
+      </div>
+
+      <aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+        <section aria-labelledby="label" style="background: #fff; border: 1px solid #d9dee2; border-radius: 10px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px">
+          <h2 id="label" style="margin: 0; font-size: 18px">Label</h2>
+          <div style="display: flex; gap: 16px; align-items: center; padding: 14px; border: 2px dashed #b9c1c8; border-radius: 8px">
+            <svg width="92" height="92" viewBox="0 0 28 28" role="img" aria-label="Example QR code" style="flex: none"><rect width="28" height="28" fill="#fff"></rect><path d="M2 2h8v8H2zM18 2h8v8h-8zM2 18h8v8H2z" fill="none" stroke="#000" stroke-width="2"></path><path d="M5 5h2v2H5zM21 5h2v2h-2zM5 21h2v2H5zM13 3h2v3h-2zM12 8h3v2h-3zM13 13h3v3h-3zM18 13h2v2h-2zM22 15h3v2h-3zM13 19h2v2h-2zM17 18h3v3h-3zM22 21h3v4h-3zM13 23h3v2h-3zM3 13h3v2H3zM8 12h2v3H8z" fill="#000"></path></svg>
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em">HAMSCI</span>
+              <span style="font: 700 20px ui-monospace, Menlo, monospace">U-4HN7</span>
+              <span style="font-size: 12px; color: #5b6770">Scan to contact the team</span>
+            </div>
+          </div>
+          <p style="margin: 0; font-size: 13px; color: #5b6770">Holds the tag only, never a site or name.</p>
+          <button type="button" style="min-height: 44px; border-radius: 6px; border: 1px solid #512D6D; background: #fff; color: #512D6D; font-weight: 600; font-size: 14px">Print label</button>
+        </section>
+
+        <section aria-labelledby="stranger" style="background: #fff; border: 1px solid #d9dee2; border-radius: 10px; padding: 22px 24px; display: flex; flex-direction: column; gap: 12px">
+          <h2 id="stranger" style="margin: 0; font-size: 18px">What a stranger sees</h2>
+          <div style="border: 1px solid #d9dee2; border-radius: 12px; overflow: hidden">
+            <div style="background: #000; color: #fff; padding: 10px 14px; font-weight: 700; font-size: 14px">HamSCI</div>
+            <div style="padding: 14px; font-size: 14px; line-height: 1.5; color: #1d2327">HamSCI research equipment. Contact: [staff contact]</div>
+          </div>
+        </section>
+
+        <section aria-labelledby="open" style="background: #fff; border: 1px solid #d9dee2; border-radius: 10px; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px">
+          <h2 id="open" style="margin: 0; font-size: 18px">Open work</h2>
+          <a href="shipment.html" style="display: flex; flex-direction: column; gap: 2px; padding: 12px; border: 1px solid #d9dee2; border-radius: 8px; text-decoration: none; color: #1d2327">
+            <span style="display: flex; gap: 8px; align-items: center"><span style="font: 600 13px ui-monospace, Menlo, monospace; color: #512D6D">W-2KF6</span></span>
+            <span style="font-size: 14px">Swap the kit's GNSSDO by mail</span>
+            <span style="font-size: 12px; color: #5b6770">Research engineer · due 19 Dec</span>
+          </a>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
