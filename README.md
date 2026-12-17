@@ -8,3 +8,6 @@ stores nothing.
 
 Pages: overview, dashboard and inventory, board by stage, a unit's page (what a QR scan opens),
 and a shipment tracker. Plain HTML; `dc-lite.js` fills in each page's example data in the browser.
+
+<sub>Designed and built with Claude (Anthropic), `claude-opus-5-5`, under Serhii Kuzmin's (@skuzmindev) direction: Claude drafted the screens, the example data and the page code from the fleet.hamsci.org functional requirements (Draft 0.9); Serhii chose the scope, reviewed every screen and decided what to publish. All data shown is invented. Design decisions are the project's.<br>
+Co-Authored-By: Claude Opus 5.5 &lt;noreply@anthropic.com&gt;</sub>
